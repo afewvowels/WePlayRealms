@@ -1,0 +1,1033 @@
+---------------------------------------------------------------------------------------------------
+Version: 0.4.87
+Date: 2026-11-25
+  Changes:
+    - Repair Towers rebuild: every 5 seconds each tower rebuilds one destroyed building aboard its ship (a ghost), using the part from its own storage. Stabilizers first, then walls and gates, then the rest. Each tower keeps its own clock, so more towers rebuild faster.
+    - Repair Towers are now containers (20 slots) to keep spare parts in. Repair Towers already built in a save are removed by the change (their prototype type changed): build them again.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.86
+Date: 2026-11-25
+  Changes:
+    - The Phase Laser Turret is gone as a buildable item: instead, the interstice cuts every laser turret's range. While a phase vessel crosses, its ordinary laser turrets are swapped for a short-range copy (range 10), and back when it lands; laser turrets built out there are swapped too. Health, direction, quality and stored energy carry over (circuit wires don't). They look, mine and blueprint as laser turrets.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.85
+Date: 2026-11-25
+  Changes:
+    - Harmonic Stabilizers channel 15 MW each while crossing (was 5 MW).
+---------------------------------------------------------------------------------------------------
+Version: 0.4.84
+Date: 2026-11-25
+  Changes:
+    - Added the Phase Laser Turret (placeholder art: the laser turret, tinted): a laser turret with range 10 instead of 24, so the turrets on one side of a ship don't fire across the deck at Echoes on the other. Same damage and power. Made from a laser turret and 5 Dusk Plates.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.83
+Date: 2026-11-25
+  Changes:
+    - Echo waves are now a mix of sizes, per stabilizer, blended between key evolution points (WAVE_MIX in scripts/threats.lua): evolution 0: 0-5 small, 0-2 medium; 0.5: 5-15 small, 1-5 medium, 0-1 big; 0.75: 8-18 small, 3-8 medium, 1-3 big, 0-1 behemoth; 1: 10-20 small, 5-10 medium, 2-5 big, 1-3 behemoths. Multiplied by the ship's stabilizers (a raft counts as 1); never empty.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.82
+Date: 2026-11-25
+  Changes:
+    - Echoes on a ship are single-minded: they go for the Harmonic Stabilizers and nothing else, ignoring turrets and anything shooting them, and only chew through what's in their way. When their stabilizer falls they go for the nearest one left (checked every second), until the ship has none and makes an uncontrolled landing.
+    - Bigger waves: 2-5 Echoes per stabilizer, rising with evolution (0.5: 4 per stabilizer; 0.9: 5), instead of 1.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.81
+Date: 2026-11-25
+  Changes:
+    - Every interstice crossing (on foot or by phase vessel) now uses the same evolution factor: Nauvis's (or the game's default without Nauvis), wherever it set out from. Before, a crossing from a shadow or astral realm or another planet used that surface's own evolution. Repair Towers heal by the same factor.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.80
+Date: 2026-11-25
+  Changes:
+    - Ships channel latent energy while crossing the interstice: each Harmonic Stabilizer aboard gives 5 MW through a hidden grid laid over the hull (shows as "Latent Energy" in power statistics). Poles aboard are wired in, including ones built on the way. It goes when the ship lands.
+  Bugfixes:
+    - Laser turrets flashed the yellow low-power icon in the interstice: ships had no power source there besides what they carried.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.79
+Date: 2026-11-25
+  Changes:
+    - Phase biters are now Echoes: luminous figures drawn to the hum of a phase field (placeholder art: the vanilla biters tinted pale luminous gold). They resist 50% of laser damage.
+    - Echoes come out of the tunnel wall close to the floor (2.5-5 tiles out, was 8-14), a whole wave at once from one side (two sides from 4 at a time). On a ship they go for its Harmonic Stabilizers, chewing through the walls in the way.
+    - How many threats come now follows the ship's size: N = its Harmonic Stabilizers when it set out (a traveller on a raft counts as 1). Waves are N Echoes, there are N/2 miasma clouds (rounded up), and shards strike about sqrt(N) times as often. Evolution still sets how strong they are (Echo size, shard and miasma damage, wave pace).
+    - Meteors are now shards: Luminous Crystal debris streaking down the tunnel, in icy blue. Each strike leaves a Luminous Crystal on the deck.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.78
+Date: 2026-11-25
+  Changes:
+    - Added the Polychromatic Gate (placeholder art: the vanilla gate, tinted): a wall that opens for you. It seals a phase vessel's hull like a polychromatic wall, and miasma slides along it the same way.
+    - Added the Repair Tower (placeholder art: the roboport base at half size, tinted). Every second it heals the 5 most damaged buildings aboard its ship, each at the rate miasma eats buildings at the current evolution. It covers the whole ship (worked out from the hull and its stabilizers every 10 seconds, or sooner after building aboard); off a ship it covers one stabilizer's reach. Needs no power.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.77
+Date: 2026-11-25
+  Bugfixes:
+    - Astral anchors (and standby or not-lined-up anchors) flashed the red "no power" icon: they held no energy at all. They now draw a token 1 kW, which clears the icon whenever they're on a grid (the latent grid covers astral islands).
+---------------------------------------------------------------------------------------------------
+Version: 0.4.76
+Date: 2026-11-25
+  Changes:
+    - Realm Anchor alignment guide: while holding a Realm Anchor (or its ghost), the anchors in the other two realms nearby are outlined where they stand (normal realm gold, shadow violet, astral starlight blue; standby anchors fainter), with each working anchor's line-up zone in green: place the new anchor's footprint inside it to line up. Works with or without the realm inset.
+    - The realm inset's building outlines now include Realm Anchors.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.75
+Date: 2026-11-25
+  Changes:
+    - Braces and astral anchors only count while they're lined up (within 2 tiles) with the cell's working Realm Anchor above. One that isn't draws nothing, gives no bonus (no cheaper pair, no calm storms, no triple alignment) and its status says so.
+    - Every second, if the working brace or astral anchor isn't lined up but a standby one is, they swap, so moving a whole stack hands over by itself.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.74
+Date: 2026-11-25
+  Changes:
+    - Realm Anchors have a moving mode: any number can stand in a cell, in every realm. The first is the working anchor; the rest wait on standby, drawing no power. When the working anchor is picked up (or destroyed), the oldest standby anchor in the same realm takes over at once, so the cell stays open with no power blackout (an ongoing brownout carries over).
+    - Braces and astral anchors can line up with any of the cell's anchors above, working or on standby, so a whole stack can be built at the new spot before the old one comes down.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.73
+Date: 2026-11-25
+  Changes:
+    - The realm inset now works in the astral realm, showing the normal realm below.
+    - New "All three realms" checkbox in the inset: adds the third realm as a second view stacked under the first (from the normal realm: shadow and astral; from the shadow realm: normal and astral; from the astral realm: normal and shadow), for lining up triple alignments. The astral realm is only shown once it exists.
+    - Outlines, hover highlights and placement flashes cover every realm shown. Astral buildings are outlined in starlight blue. With two views, the main view's flash is green only if the building matches in both.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.72
+Date: 2026-11-24
+  Changes:
+    - Added the Star Sieve (placeholder art): a 3x3 platform that hangs off the edge of an astral island and catches Starseed from the void, 1 every 8 seconds, never running out. At least 3 of its 9 tiles must be island ground and at least 1 open void. Its arm reaches out over the void, aimed by script. Inserters empty it. Excluded from chords.
+    - The astral void now only collides with its own layer, which every other entity gets in data-final-fixes, so only Star Sieves can stand over it (the factorio-current.log line says how many prototypes were kept off it).
+---------------------------------------------------------------------------------------------------
+Version: 0.4.71
+Date: 2026-11-24
+  Changes:
+    - Chords reworked: every astral machine is in exactly one chord. Chords form in build order: a new machine joins an unfinished chord it's linked to if its recipe is new to it, otherwise it starts its own. Removing a machine or changing its recipe breaks only its chord, and the machines left re-form in build order. Machines alone keep looking for a chord to join.
+    - Chords hold up to 5 machines (all different recipes). Bonus per extra note: xN output for a chord of N, up to x5. Productivity cap on astral recipes raised to +400%.
+    - Machines link up to 6 tiles apart (was 3), the same reach as shadow interference, so wide belt lanes link.
+    - The bonus is set per recipe (ASTRAL_CHORD_WEIGHTS in prototypes/shared.lua). The five astral recipes earn the full amount; vanilla and other recipes still count as notes but earn nothing.
+    - Hover draws every chord nearby as its own little star shape, the hovered machine's chord bright and the others faint. /realms-chord lists the hovered machine's chord.
+    - Existing astral machines are regrouped on load, in build order.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.70
+Date: 2026-11-24
+  Changes:
+    - Constellation hover: the hovered machine's own chord is drawn bright (thick gold lines to the machines linked to it), and the rest of the constellation it belongs to is drawn faint, so short chords in a long zig-zag row no longer read as one big chord.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.69
+Date: 2026-11-24
+  Changes:
+    - Latent energy in the astral realm: every cell open in the astral realm (held by a Realm Anchor) powers its own island and islets through a hidden grid, at the same budget as the shadow cell below, like the shadow realm. No poles needed; player poles there join it, and neighbouring open cells pool their budgets. First pass: each realm draws its own full budget (one shared pool comes later).
+---------------------------------------------------------------------------------------------------
+Version: 0.4.68
+Date: 2026-11-24
+  Changes:
+    - Stellar Core and Astral Dust now use their own icons and belt pictures (were placeholders).
+---------------------------------------------------------------------------------------------------
+Version: 0.4.67
+Date: 2026-11-24
+  Changes:
+    - Astral recipes (first pass): Liquid Starlight (chemical plant), Liminite, Prismatic Lens, Stellar Core and the Astral science pack. Each gives off Astral Dust, which productivity doesn't raise.
+    - Added the Stellar Core and Astral Dust items (placeholder icons until their renders are in).
+    - Astral chords: in the astral realm, machines on different recipes within 3 tiles of each other link. An astral recipe in a chord of 2 recipes gets +100% productivity (x2), in a chord of 3 or more +200% (x3). Vanilla recipes count toward a chord but get no bonus.
+    - Alt mode shows x1, x2 or x3 over every astral crafter. Hovering one draws its constellation: gold star lines between linked machines, bright stars on the ones earning a bonus.
+    - New command /realms-chord shows the hovered astral machine's chord.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.66
+Date: 2026-11-24
+  Changes:
+    - Added the Astral science pack (in the Realms tab, after the shadow pack). No recipe or labs yet.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.65
+Date: 2026-11-24
+  Changes:
+    - Added the Prismatic Lens, the astral optics intermediate, with its icon and belt pictures. No recipe yet.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.64
+Date: 2026-11-24
+  Changes:
+    - Added Liminite, the astral structural material, with its icon and belt pictures. No recipe yet.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.63
+Date: 2026-11-24
+  Changes:
+    - Added the Liquid Starlight fluid with its icon (golden in pipes). No recipe yet.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.62
+Date: 2026-11-24
+  Changes:
+    - Added Starseed, the astral raw resource, with its icon and belt pictures (5-, 4- and 6-point stars). Nothing makes it yet: star sieves come later.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.61
+Date: 2026-11-24
+  Changes:
+    - Ether cloud puffs vary more: each is drawn between 75% and 125% size, and half of them are mirrored. Existing clouds take on the new look.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.60
+Date: 2026-11-24
+  Changes:
+    - Ether clouds are now patches, laid out tile by tile like ore: hovering one shows the patch's blocky outline, while on screen you see overlapping churning cloud puffs with a soft edge. The clouds are drawn over the condensers, slightly see-through, so they stand inside the mist.
+    - Umbral Condensers go anywhere on a cloud patch (no wells to line up with) and run at the average yield of the tiles under them: half on the patch runs at half pace. They wear those tiles down as they work.
+    - The Umbral Condenser should now show the purple pumpjack: its art is gathered from every part of the pumpjack (base, animation and working visualisations). If it still falls back to the assembler, factorio-current.log says why.
+    - Saves from 0.4.59: the single-well clouds are replaced by patches.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.59
+Date: 2026-11-24
+  Changes:
+    - Ether clouds replace the Duskglass ore: every cell's cloud is a few wells, like an oil field, drawn as a slowly churning violet cloud that now and then flashes with lightning inside (far more often during storms). Wells never run dry: their yield eases down to 30%.
+    - Added the Umbral Condenser (a purple pumpjack): place it on a cloud well to condense Duskglass. It keeps its Duskglass in its own slot, so use inserters to empty it. It runs at the well's yield and triples its output while its cell storms (unless a braced anchor pair holds the cell calm).
+    - Existing saves: the old Duskglass ore is removed and the clouds appear in its place.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.58
+Date: 2026-11-23
+  Changes:
+    - Stability Pylons are now power poles: they join the shadow realm's latent energy grid, so clicking one opens the electric network panel. Pylons already placed in a save are removed by this update: place them again.
+    - The Shadow science pack moved to the Realms tab, in its own row.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.57
+Date: 2026-11-23
+  Changes:
+    - Shadow recipes (first pass, all lossy): Umbral Essence and Umbral Resin (chemical plant, Duskdust + Ichor), Dusk Filament and Dusk Frame (assembler), Umbral Core (Frame + Filament + advanced circuit), Storm-charged Core (Umbral Core + Dusk Frame) and the Shadow science pack (Core + Filament + Essence).
+    - Duskdust is now 1 Duskglass to 1 Duskdust.
+    - Shadow success is capped at 95%: the shadow realm always loses a little.
+    - Storms: a shadow machine exposed to a raging storm (no pylon cover, cell not held calm) gets +30 success and +50% speed, and can be struck by arcs. Pylon cover gives the safer +20 instead.
+    - The Storm-charged Core only crafts in a machine exposed to a storm.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.56
+Date: 2026-11-23
+  Changes:
+    - Interference reaches further: a shadow crafter now looks up to 6 tiles out on each side, but only as far as the first crafter it meets. The same recipe across a belt now clashes, while a different recipe in between shields it, so alternating zig-zag rows are penalty free.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.55
+Date: 2026-11-23
+  Changes:
+    - Added the Shadow science pack with its icon and belt pictures. No recipe yet.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.54
+Date: 2026-11-23
+  Changes:
+    - Added the Shadow Ash item (waste) with its icon and belt pictures. Nothing makes it yet.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.53
+Date: 2026-11-23
+  Changes:
+    - Added the Storm-charged Core item with its icon and belt pictures. No recipe yet: it arrives with storm production.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.52
+Date: 2026-11-22
+  Changes:
+    - Added the Umbral Core item with its icon and belt pictures. No recipe yet: it arrives with the shadow production chain.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.51
+Date: 2026-11-22
+  Changes:
+    - Added the Dusk Frame item (structural, for realm buildings and ships) with its icon and belt pictures. No recipe yet: it arrives with the shadow production chain.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.50
+Date: 2026-11-22
+  Changes:
+    - Added the Dusk Filament item (shadow wiring) with its icon and belt pictures. No recipe yet: it arrives with the shadow production chain.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.49
+Date: 2026-11-22
+  Changes:
+    - Umbral Resin on belts goes back to the thin outline (the thick one was too heavy up close).
+---------------------------------------------------------------------------------------------------
+Version: 0.4.48
+Date: 2026-11-22
+  Changes:
+    - Umbral Resin on belts and on the ground uses its own pictures with a thicker outline. Needs Graphics 0.7.6.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.47
+Date: 2026-11-22
+  Changes:
+    - Latent energy: the shadow realm now powers itself. Every open cell supplies its budget from the cell planner (scaled by its size, +25% for every open neighbour), and open cells that touch pool their power into one grid. Every powered building in an open cell is connected automatically: no power poles needed.
+    - Over budget, machines slow down like low power in vanilla. Generators you build in the shadow realm add to the latent grid, and your own power poles there are joined to it.
+    - "Latent Energy" shows up in the power statistics.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.46
+Date: 2026-11-22
+  Changes:
+    - Added the Umbral Resin item with its icon and belt pictures. No recipe yet: it arrives with the shadow production chain.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.45
+Date: 2026-11-22
+  Bugfixes:
+    - Fixed a crash when loading a save after updating (the cell planner's power budget was read before it was set up).
+---------------------------------------------------------------------------------------------------
+Version: 0.4.44
+Date: 2026-11-22
+  Changes:
+    - Offshore pumps work in ichor pools and pump Umbral Ichor.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.43
+Date: 2026-11-22
+  Changes:
+    - Added the Umbral Ichor and Umbral Essence fluids with their icons. No recipes yet: they arrive with the shadow production chain.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.42
+Date: 2026-11-22
+  Changes:
+    - Renamed the Harmonic Stabilizer and Harmonic Anchor to Phase Stabilizer and Phase Anchor, to match phase vessels. (Display names only: existing ships and docks are unaffected.)
+---------------------------------------------------------------------------------------------------
+Version: 0.4.41
+Date: 2026-11-22
+  Changes:
+    - Strict stacking for triple alignment: the astral Realm Anchor must stand directly above the normal realm anchor (within 2 tiles, like the shadow brace), on island ground. If the island isn't there, move the two anchors below to where it is.
+    - Every astral cell has at least one islet with a solid core big enough for a Realm Anchor, archipelagos and empty cells included. Existing astral realms gain these islets on update (new land only; nothing sinks).
+---------------------------------------------------------------------------------------------------
+Version: 0.4.40
+Date: 2026-11-22
+  Changes:
+    - Every Realm Anchor in a storming cell surges to three times its power, braced or not, unless the cell is anchored in all three realms. So each alignment step only helps the surface grid: the shadow brace cuts the cost (and holds the storm calm), the astral anchor cuts the surge.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.39
+Date: 2026-11-22
+  Changes:
+    - The cell planner shows each open shadow cell's latent power budget (planning only, not enforced yet): about 5 MW for a typical cell on its own, scaled by size, +25% for each open neighbour, with joined cells sharing one combined total.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.38
+Date: 2026-11-22
+  Changes:
+    - Storm arcs only strike production buildings (assemblers, furnaces, chemical plants, drills, labs, rocket silos, beacons), which burn as they draw on the ether. Belts, inserters, poles, chests and walls are left alone.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.37
+Date: 2026-11-22
+  Features:
+    - Triple alignment: a Realm Anchor can be built in the astral realm too, on an island's own ground (not on hull plating), anywhere in a cell that has an anchor in the normal realm. It needs no power. With all three (normal, shadow brace and astral), an energy storm passes the cell harmlessly: no arcs and no power surge. The planner and anchor status show it.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.36
+Date: 2026-11-22
+  Changes:
+    - Phase biter waves come out of two of six slices round the raft or ship, like a hexagon: either side by side (one big push at one spot) or opposite each other (two smaller pushes from both sides), chosen at random each wave.
+    - Meteors only strike a sealed phase vessel along its outer edge (its walls). Once the hull is breached they can land anywhere aboard. Rafts are unchanged.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.35
+Date: 2026-11-22
+  Changes:
+    - Phase vessels are sheltered from energy storms: an arc that would hit anything on a ship's hull plating is grounded by its Harmonic Stabilizers instead, and Harmonic Anchors (docks) never take an arc.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.34
+Date: 2026-11-22
+  Features:
+    - Energy storms rage: in a storming cell, the realm's latent energy arcs between buildings (a jagged violet bolt about every 3/4 second per cell, damaging both ends), like a breached phase vessel.
+    - Stability Pylons ground storm arcs: an arc that would hit a building in a pylon's coverage snaps harmlessly to the pylon instead.
+    - A braced Realm Anchor pair (an anchor in the shadow realm under the one above) holds its cell calm through a storm: no arcs, but the pair draws three times its power until the front passes. Unbraced anchors no longer surge; their cells take the storm instead. The planner and anchor status show which cells are held off and which are raging.
+  Changes:
+    - Phase vessel lightning and storm arcs share one look (scripts/arcs.lua).
+---------------------------------------------------------------------------------------------------
+Version: 0.4.33
+Date: 2026-11-22
+  Changes:
+    - Hovering a shadow machine with interference outlines the same-recipe neighbours causing it in faint red.
+    - The interference icon is the overlapping rings.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.32
+Date: 2026-11-22
+  Changes:
+    - The alt-mode interference line is now icons instead of text: one interference icon (two waves crossing out of step) per same-recipe neighbour, so three icons is −15. Two other looks are included to try (INTERFERENCE_ICON in scripts/stability.lua: a, b or c).
+---------------------------------------------------------------------------------------------------
+Version: 0.4.31
+Date: 2026-11-22
+  Changes:
+    - Shadow machines hit by interference show a second alt-mode line under their success chance, in red: "−10 interference" (5 per same-recipe neighbour).
+---------------------------------------------------------------------------------------------------
+Version: 0.4.30
+Date: 2026-11-22
+  Features:
+    - Interference: shadow realm machines running the same recipe unsettle each other. Every neighbouring shadow crafter on the same recipe, facing it (not diagonally) across a gap of up to 2 tiles, takes 5 points off its success bonus: three in a row costs the middle one 10, a block two wide costs the inner ones 15. Mix recipes along a sushi belt, or leave room. It eats into bonuses but can't push a machine below the base 20%. Shown when placing a machine and in /realms-stability.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.29
+Date: 2026-11-22
+  Changes:
+    - Surface alignment labels turn lavender from a 15% power saving (was 20%), so a machine one tile off a perfect match shows lavender rather than pink.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.28
+Date: 2026-11-22
+  Changes:
+    - Surface alignment labels use the shadow labels' colours: the power line is pink under 20%, lavender from 20%, and green at the full 30%; the speed line is always green.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.27
+Date: 2026-11-22
+  Changes:
+    - The surface alignment label starts at the same height as the shadow realm's success label, so it no longer crowds the recipe icon; the speed line sits below it.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.26
+Date: 2026-11-22
+  Changes:
+    - The alt-mode alignment label on normal realm machines is two lines: power saving on top, and the speed bonus on its own line below it when the footprint matches perfectly.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.25
+Date: 2026-11-22
+  Features:
+    - Alignment works both ways: a normal realm machine (assembler, furnace, lab, mining drill, rocket silo) with working shadow buildings beneath it uses up to 30% less power, scaled by how much of its footprint is covered. With a perfect match (one working shadow building with exactly the same footprint, not a bigger one) it also runs 10% faster. Same rules as the shadow side: only working buildings count, with a 5 second grace period, and hard mode needs the same kind of building. Shown in alt mode and when you place the machine.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.24
+Date: 2026-11-22
+  Changes:
+    - Nothing can be built in the interstice except on a phase vessel's hull plating. Buildings, ghosts and tiles placed anywhere else (on a raft crossing on foot) are refused, handed back, and you're told the interstice is too unstable to build in.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.23
+Date: 2026-11-22
+  Changes:
+    - /realms-storm advance [steps] (admins) moves the storm front on right away, 64 tiles per step (starting a storm first if there isn't one), and says how many cells are storming.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.22
+Date: 2026-11-22
+  Changes:
+    - Cell planner labels are sized to the map instead of the screen: they shrink along with the cells as you zoom out, instead of covering everything.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.21
+Date: 2026-11-22
+  Features:
+    - Energy storm fronts: every so often (12 to 20 minutes apart, the first 5 to 10 minutes in) a storm sweeps across a world's opened shadow cells as a diagonal band, advancing about once a minute. Every Realm Anchor holding a storming cell open draws three times its usual power until the front moves on.
+    - The cell planner shows storms: storming cells turn amber and are labelled, and the front's leading edge is drawn across the map with arrows pointing where it's heading. Anchors show the surge in their status.
+    - /realms-storm start | stop (admins) to force a storm for testing.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.20
+Date: 2026-11-22
+  Changes:
+    - Alignment only counts buildings above that are working: crafting, smelting, researching, mining and so on. A building keeps counting for 5 seconds after it stops, so short pauses (waiting for ingredients) don't make the bonus flicker. Chests, belts, walls and other buildings that never work no longer count. Shadow machines recheck their bonus continuously, a few per tick.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.19
+Date: 2026-11-22
+  Changes:
+    - The uncontrolled-landing warning panel sits higher: about its own height above where it was in 0.4.17, closer to the top of the screen.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.18
+Date: 2026-11-22
+  Changes:
+    - The uncontrolled-landing countdown is just the warning panel now (no count floating over the lost part), and the panel sits about its own height lower.
+    - Hovering or holding a Harmonic Stabilizer shows only the ship's combined reach, without the extra ring around that one stabilizer.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.17
+Date: 2026-11-22
+  Changes:
+    - The uncontrolled-landing warning sits near the top of the screen (a fifth of the way down) instead of in the middle, so it no longer covers the crew, and clicks pass through it. The count over the lost part is much smaller.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.16
+Date: 2026-11-22
+  Bugfixes:
+    - Wreckage, remnants and dropped items no longer stay behind in the interstice when a phase vessel leaves it (a destroyed console's remains used to float there and show up beside the ship on its next crossing). Anything already left there is cleared the next time a ship sets out.
+    - Fixed a crash during the uncontrolled-landing countdown (losing a phase vessel's console or last stabilizer mid-crossing).
+---------------------------------------------------------------------------------------------------
+Version: 0.4.15
+Date: 2026-11-22
+  Changes:
+    - Losing a phase vessel's last console or last stabilizer mid-crossing now starts a 15 second countdown to the uncontrolled landing. Everyone aboard gets a big warning in the middle of the screen, and a pulsing count hangs over the spot where the part was lost. Putting a new one aboard in time, by hand or by robot, calls the landing off. Mining it mid-crossing counts too.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.14
+Date: 2026-11-22
+  Features:
+    - Everything aboard a phase vessel can be destroyed mid-crossing, stabilizers and console included.
+    - A damaged Harmonic Stabilizer leaks: lightning arcs between the buildings in its reach, more often the more damaged it is.
+    - Losing the core stabilizer mid-crossing hands docking to another of the ship's stabilizers.
+    - Losing the ship's last console or last stabilizer means an uncontrolled landing: the ship drops out of the interstice at once and crashes down in the cell it set out from, in the realm above or below the one it left, crushing whatever is there (your own buildings included) and taking the landing shock. A ship left with no stabilizer comes down as a bare hull; build a stabilizer to fly it again.
+  Changes:
+    - Miasma on a ship's hull works out which way the wall actually runs from the wall tiles beside it, so on box-shaped ships the puffs line up flat along the outside of the wall instead of tilting in over the deck.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.13
+Date: 2026-11-22
+  Changes:
+    - A phase vessel with an unsealed hull can launch. The console marks the open tiles and warns above the (now red) Launch button that lightning will arc through the ship for the whole crossing until the walls are closed.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.12
+Date: 2026-11-22
+  Changes:
+    - Miasma on a ship's hull strings its puffs out along the wall, barely overlapping, so each cloud eats at a longer stretch of wall at a lower rate (60%). Now and then a cloud gathers into a dense clump for a few seconds, eating at full strength.
+    - Clouds keep further apart on the hull and turn away from each other mid-crawl, not only when a crawl starts.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.11
+Date: 2026-11-22
+  Features:
+    - Hull breaches: a phase vessel opened to the void mid-crossing keeps going, but violet lightning arcs between the buildings aboard and damages both ends, faster the bigger the breach. It stops once the polychromatic walls are rebuilt (you can build aboard mid-crossing) or the ship lands. Everyone aboard is told when the hull is breached and when it's sealed again.
+  Changes:
+    - Miasma does a quarter of the damage it did.
+    - Around a ship, miasma no longer piles up on one spot: once a cloud reaches the hull it crawls along the walls in fits and starts (a lunge, then a rest while it eats at the wall), sometimes turning back, turning away from other clouds and following the hull round its corners, so the clouds spread out over the whole hull.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.10
+Date: 2026-11-22
+  Features:
+    - Luminous shards drift down the interstice tunnel: spiky crystal urchins and bisected geodes tumbling with the flow, out towards the tunnel's walls, growing as they rush past. Rafts and phase vessels both see them.
+    - Luminous Crystal item (not obtainable yet; collectors come next), with four belt pictures.
+  Changes:
+    - Needs WePlayRealmsGraphics1 0.7.2.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.9
+Date: 2026-11-22
+  Features:
+    - Phase biters: the interstice's hunters, dark violet biters that run across the void (nothing else can). They appear out in the void and rush in from every side, at rafts and at phase vessels alike. They can't pass walls, so on a ship they chew through the polychromatic walls first.
+    - Phase vessels face the interstice's threats while crossing: phase biters, meteors (which hit buildings too) and miasma. Holding outside a blocked destination is calm.
+    - Around a ship, miasma starts outside the hull and pushes in towards its middle, sliding along the walls and eating at them (buildings take half the damage people do). If a wall falls, it pours through the gap.
+  Changes:
+    - Miasma clouds are now 3 to 4 puffs that drift, merge and part around the cloud's middle.
+    - The threats are one shared piece (scripts/threats.lua), used by rafts and ships.
+    - A ship's stabilizers and console can't be destroyed during a crossing, and walls lost on the way don't stop it landing. Anything from the void is left behind when it lands; someone who died aboard comes home with the ship.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.8
+Date: 2026-11-22
+  Features:
+    - Phase vessels cross through the interstice tunnel too: the rainbow backdrop, glow bands, streaks, rings, bow shock and aurora now play around the ship, for everyone aboard. The hull is redrawn over the tunnel as lavender panels, with the ship's walls and buildings on top.
+  Changes:
+    - The tunnel's visuals are one shared piece (scripts/tunnel.lua): give it a floor (a raft or a ship's hull) and the people who see it, and it draws the crossing. Each viewer gets their own screen-locked backdrop; streaks, rings and the bow shock start at the floor's edge and scale with its size.
+    - Crossings already under way when you update switch to the new tunnel on the spot.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.7
+Date: 2026-11-22
+  Bugfixes:
+    - Fixed astral cells next to a Realm Anchor staying closed (and turning black when you arrived): anchors placed before 0.4.2 skipped neighbouring cells that hold a rift, since those were already open in the shadow realm. Every anchor reveals its neighbours again on its next power check, astral realm included.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.6
+Date: 2026-11-21
+  Changes:
+    - Unrevealed astral cells are plain black, on screen and on the map, so the edge of what's revealed follows the cell borders instead of chunk edges. Revealed and open cells show the starry void around their islands. Existing astral realms are updated.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.5
+Date: 2026-11-21
+  Changes:
+    - Phase vessels can travel to any Harmonic Anchor in their world, including others in the realm they're in (still by way of the interstice). The anchor the ship is docked on isn't listed.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.4
+Date: 2026-11-21
+  Bugfixes:
+    - Rift map markers no longer appear on the astral realm (rifts don't reach it); ones already placed there are removed on update.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.3
+Date: 2026-11-21
+  Bugfixes:
+    - The cell planner now draws the cells on the astral realm too, coloured by their astral state (rift cells aren't open there). Labels show the cell's size and its anchor's power; there are no rifts up there to count from.
+    - Cells opened or revealed by Realm Anchors before 0.4.2 now raise their astral islands (and get charted) on update.
+---------------------------------------------------------------------------------------------------
+Version: 0.4.2
+Date: 2026-11-21
+  Features:
+    - The astral realm follows the same cells as the shadow realm: a Realm Anchor reveals and opens its cell in both realms at once (cell states are shared). Until then an astral cell is all void; revealing or opening it raises its islands and charts them. Rifts don't reach the astral realm, so rift cells start closed there.
+    - Nothing can be built in a closed astral cell, as in the shadow realm, except on a phase vessel's hull: anything standing on hull plating can always be built (in either realm), so a ship can be worked on wherever it lands.
+    - Realm Anchors can now be built in rift cells too: the shadow side is already open there, but the anchor opens the astral side.
+    - Astral realms made by 0.4.0 or 0.4.1 sink the islands of closed cells on update (hull plating and buildings stay).
+---------------------------------------------------------------------------------------------------
+Version: 0.4.1
+Date: 2026-11-21
+  Bugfixes:
+    - Fixed a crash when launching or setting a course (a data-stage helper was used at runtime).
+---------------------------------------------------------------------------------------------------
+Version: 0.4.0
+Date: 2026-11-21
+  Features:
+    - The astral realm: floating islands of pale gold stone over a starry void, above each world. It shares the world's Voronoi cells: each cell holds one island (blob, atoll, crescent, twin, archipelago, or none), kept clear of the cell's border, plus 1 to 5 tiny islets 5 to 10 tiles across. Always bright day. Open to everyone for now (no technology, no anchoring needed); it's made the first time a ship console offers it.
+    - Phase vessels can make blind crossings to the astral realm. The ship's hull becomes its own little island if it comes down over the void.
+    - Blind landings now come down somewhere in the same Voronoi cell the ship left from, in the other realm, with room for the ship.
+    - The realm map lights up the Astral Realm node once it exists, and shows ships and players there.
+---------------------------------------------------------------------------------------------------
+Version: 0.3.0
+Date: 2026-11-21
+  Features:
+    - Blind crossings: the console lists an "Uncharted" course to each other realm of the world, alongside its Harmonic Anchors. A blind crossing comes out 50 to 150 tiles from the matching spot, in a random direction.
+    - A blind landing flattens what's underneath: trees, rocks, cliffs and enemies are crushed. The landing jolts the ship's walls (10 to 30% of their health) and hits everything within 3 tiles of the hull; anyone standing where it comes down is pushed clear.
+    - If your own buildings are where a blind landing would come down, the ship holds in the interstice. Its console then offers another course, or a Force landing that crushes everything, your buildings included.
+    - A ship waiting on a blocked or missing anchor also holds, and its console can set a new course.
+    - The realm map shows blind crossings heading to their realm.
+---------------------------------------------------------------------------------------------------
+Version: 0.2.11
+Date: 2026-11-21
+  Bugfixes:
+    - Fixed duplicate markers on the realm map (a second "Vessel 1"): after an update the map forgot its old drawings without removing them, so they lingered as ghosts. They're now cleared on every update.
+    - Vessels whose stabilizers are all gone are dropped on update.
+---------------------------------------------------------------------------------------------------
+Version: 0.2.10
+Date: 2026-11-21
+  Changes:
+    - The realm map is back to the locked remote view of 0.2.8, which keeps the game's UI on top of the map (the 0.2.9 camera window covered it).
+---------------------------------------------------------------------------------------------------
+Version: 0.2.8
+Date: 2026-11-21
+  Changes:
+    - The realm map opens zoomed out by half, so all three realms fit on screen.
+---------------------------------------------------------------------------------------------------
+Version: 0.2.7
+Date: 2026-11-21
+  Bugfixes:
+    - Fixed being left behind in the interstice when a phase vessel (or your own crossing) moved you while you had the realm map or any remote view open: the game moved the view instead of your character. Characters are now moved directly.
+    - Anyone stranded in the interstice is brought home when the mod updates, and /realms-unstuck does the same on demand.
+---------------------------------------------------------------------------------------------------
+Version: 0.2.6
+Date: 2026-11-21
+  Changes:
+    - The realm map holds still: its position and zoom are locked (scrolling or panning snaps straight back).
+  Bugfixes:
+    - Fixed the realm map blacking out after a while: without live vision of the map surface, remote view switches to its chart view, which hid everything. Everything on the map is now drawn for both views.
+    - The map's black area is charted out to the edges of the screen, so its border line no longer shows.
+---------------------------------------------------------------------------------------------------
+Version: 0.2.5
+Date: 2026-11-21
+  Bugfixes:
+    - Fixed the realm map showing only black: remote view only draws charted ground, and the old 1x1 map surface couldn't be charted. The map now uses a normal surface turned black, charted where the realms are drawn. The old map surface is removed on update.
+---------------------------------------------------------------------------------------------------
+Version: 0.2.4
+Date: 2026-11-21
+  Changes:
+    - The realm map replaces the main view like Space Age's map: it opens as a remote view of its own black surface (scroll and zoom work as usual), with a slim title bar. Esc, Alt + R or the button close it and bring you back.
+    - Smaller nodes (a third of the size) and zoomed so a world's three realms fit on screen. Nodes are named Astral Realm, the world's own name (Nauvis, or the planet you're on) and Shadow Realm.
+    - Player and vessel markers are smaller, and players are shown where they really are while looking at the map.
+---------------------------------------------------------------------------------------------------
+Version: 0.2.3
+Date: 2026-11-21
+  Features:
+    - Realm map (Alt + R, or the new button top left): a full-screen overlay with each world's realms as linked nodes: astral above (not discovered yet), normal in the middle, shadow below, joined through the interstice. You, other players and your phase vessels are marked where they are, and move along the links while crossing.
+---------------------------------------------------------------------------------------------------
+Version: 0.2.2
+Date: 2026-11-21
+  Features:
+    - Several Harmonic Stabilizers on one hull make one bigger ship: their reach flows together like Stability Pylon coverage, and the ship is all the hull plating connected to them inside that shape.
+    - Holding or hovering a stabilizer shows the combined ship bounds as one filled, flowing outline (like pylons).
+    - The console picks the docking core: the stabilizer that sets down on the destination anchor. Stabilizers are numbered on the ship while the console is open.
+---------------------------------------------------------------------------------------------------
+Version: 0.2.1
+Date: 2026-11-21
+  Bugfixes:
+    - Fixed a crash when launching a phase vessel (the old stabilizer was read after being removed).
+---------------------------------------------------------------------------------------------------
+Version: 0.2.0
+Date: 2026-11-21
+  Features:
+    - Phase vessels (first version). Parts: hull plating (the ship's floor), polychromatic walls (seal the hull), the Harmonic Stabilizer (3x3 core; its 10-tile reach is the ship's bounds), the ship console (2x2) and the Harmonic Anchor (3x3 named landing pad; a stabilizer can stand right on top of one).
+    - A ship is the hull plating connected to its stabilizer. Walls must seal the hull's outer edge; holes inside the hull are fine, so ring ships work. The console shows what's wrong and marks it (no hull under the stabilizer, too big, a gap in the walls).
+    - Open the console to pick a Harmonic Anchor in another realm of the same world and launch. The ship, everything on it and everyone aboard cross the interstice (30 s) and set down with the stabilizer on the anchor. The ground the ship stood on is restored. If something is in the way at the anchor, the ship waits until it's clear.
+    - Open an anchor to rename it.
+    - All parts are available from the start for now, with placeholder art. Interstice threats, the tunnel visuals for ships and the realm map come next.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.55
+Date: 2026-11-21
+  Changes:
+    - Pylons only shape each other when they're close enough to really bridge (about 37.7 tiles apart at the current settings). Pylons just out of reach stay clean circles instead of growing points toward each other; bridged groups keep their smooth flowing outline. The bonus follows the same rule.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.54
+Date: 2026-11-21
+  Features:
+    - Pylon coverage overlay is filled with translucent lavender, like the lightning rod's, under the outline. The fill is built from strips that never overlap, so there are no darker patches.
+  Changes:
+    - Coverage outline is now exact where two pylons are close but not bridged (it used to leave a small gap in the stroke there).
+    - Coverage lookups use a grid, so big pylon fields stay quick.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.53
+Date: 2026-11-21
+  Bugfixes:
+    - Fixed a crash on load (0.1.52 lost the list of shadow machine types while switching to flowing coverage).
+---------------------------------------------------------------------------------------------------
+Version: 0.1.52
+Date: 2026-11-21
+  Features:
+    - Stability Pylon coverage flows together like Fulgora's lightning rods: the gap between nearby pylons fills in wherever an 8-tile "strike" disc couldn't fit (shared.PYLON_STRIKE). Four pylons in a square 28 tiles apart cover the middle too. The bonus follows exactly the same shape (scripts/coverage.lua).
+    - The coverage outline is drawn as one flowing shape, with curved fillets between pylons, while holding a pylon and now also while hovering one.
+    - Placing a pylon reports how many machines around it are covered.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.51
+Date: 2026-11-21
+  Changes:
+    - Stability Pylon coverage halved: 12.5 tiles radius. A machine counts when its centre is inside the circle.
+    - While holding a pylon in the shadow realm, the pylons around you show their coverage as one merged outline (the union of their circles), so overlaps don't stack into a tangle.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.50
+Date: 2026-11-21
+  Bugfixes:
+    - Fixed loading without Space Age: the Stability Pylon is no longer a lightning attractor (those need Space Age). It shows its coverage as a purple circle when held or hovered instead, 25 tiles across from its centre.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.49
+Date: 2026-11-21
+  Features:
+    - Stability Pylon (prototype art: a purple substation, 2x2): shadow realm only, needs no power. Every shadow machine within its coverage succeeds 20 points more often; one pylon is enough, more don't stack. Coverage starts at the lightning rod's, and the game draws it when you hold or hover a pylon. Stacks with alignment: 20% base, 40% with either, 60% with both.
+    - Placing a pylon shows how many machines it steadies.
+    - Recipe: 10 Dusk Plates, 10 Duskdust, 5 advanced circuits (available from the start for now).
+---------------------------------------------------------------------------------------------------
+Version: 0.1.48
+Date: 2026-11-21
+  Features:
+    - Alt mode shows each shadow machine's real success chance over it, with every bonus counted (alignment, modules, beacons, research), capped where productivity caps. Coloured: pink below 40%, lavender from 40%, green from 60%. Shown while the machine has a shadow recipe set.
+  Changes:
+    - The flying messages on placement now show the full success chance too.
+    - /realms-stability (hover a shadow machine) prints how its success chance is worked out.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.47
+Date: 2026-11-21
+  Changes:
+    - Building or mining something in the normal realm above a shadow machine shows that machine's new success chance and alignment, so you can build the shadow side first and align with it from the surface.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.46
+Date: 2026-11-21
+  Features:
+    - Alignment: a shadow realm assembler or furnace with buildings directly above it in the normal realm succeeds up to 20 points more often (20% -> 40%), scaled by how much of its footprint is covered. Applied as a productivity bonus on the machine itself, no hidden beacons.
+    - Placing a shadow machine shows its success chance and alignment.
+    - Map setting "Hard mode: aligned buildings must match": only the same kind of building above counts.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.45
+Date: 2026-11-21
+  Bugfixes:
+    - Fixed loading on Factorio 2.1: a result's success chance is now `independent_probability`.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.44
+Date: 2026-11-21
+  Changes:
+    - Duskdust has its own icon and 4 belt pictures.
+    - Needs WePlayRealmsGraphics1 0.7.1.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.43
+Date: 2026-11-21
+  Changes:
+    - Dusk Plate has its own icon and 4 belt pictures.
+    - Needs WePlayRealmsGraphics1 0.7.0.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.42
+Date: 2026-11-21
+  Changes:
+    - Shadow recipes are lossy: Dusk Plate and Duskdust crafts succeed 20% of the time (shared.SHADOW_SUCCESS). Productivity raises the yield.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.41
+Date: 2026-11-21
+  Bugfixes:
+    - Fixed loading on Factorio 2.1: refining recipes use the new `categories` list instead of `category`.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.40
+Date: 2026-11-21
+  Info:
+    - Every item now lives in prototypes/item/ and every recipe in prototypes/recipe/, like the base game; entity files hold only the entity. No gameplay changes.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.39
+Date: 2026-11-21
+  Info:
+    - Reorganised like the base game: data.lua now only requires files from prototypes/ (entity, item, recipe, resource, sprite, tile, plus item groups, controls and damage types). Runtime code stays in scripts/, migrations in migrations/. No gameplay changes.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.38
+Date: 2026-11-21
+  Features:
+    - Dusk Plates: smelt Duskglass in a furnace (1 to 1, 3.2 s).
+    - Duskdust: crush Duskglass in an assembling machine (1 to 2, 2 s), or in Krastorio 2's crusher when it's installed.
+    - Both are available from the start for now, with placeholder icons.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.37
+Date: 2026-11-21
+  Changes:
+    - Duskglass has 4 belt pictures, so a full belt doesn't repeat.
+    - Needs WePlayRealmsGraphics1 0.6.4.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.36
+Date: 2026-11-21
+  Changes:
+    - Duskglass uses 8 variants and 8 depletion stages, like vanilla ores, and its glow is half as strong.
+    - Needs WePlayRealmsGraphics1 0.6.1.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.35
+Date: 2026-11-21
+  Changes:
+    - The shadow realm's resource is now Duskglass: violet, magenta and lavender crystals with solid shading and a white rim highlight. Luminous Crystals are saved for the interstice (phase vessel collectors, later).
+    - Removed the crystal style setting.
+    - Existing crystal patches and items in saves become Duskglass.
+    - Needs WePlayRealmsGraphics1 0.6.0.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.34
+Date: 2026-11-21
+  Changes:
+    - Luminous Crystals use the re-baked 128 x 128 sprites (no shadows, fuller tiles); their glow pulse is softer so the colours read.
+    - Needs WePlayRealmsGraphics1 0.5.1.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.33
+Date: 2026-11-21
+  Features:
+    - Luminous Crystals, the shadow realm's resource: one patch per cell, well inside its borders and clear of the starting rift, growing richer further from the start. Crystals appear wherever a cell has ground, so revealed cells show what anchoring them would unlock. Their glow pulses gently and shows at night.
+    - Startup setting to compare the rainbow and simple crystal styles.
+    - Existing saves grow crystals in cells that already have ground.
+  Changes:
+    - Needs WePlayRealmsGraphics1 0.5.0.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.32
+Date: 2026-11-21
+  Changes:
+    - Interstice glow rings: noise mask is half as deep, so the rings are brighter all the way round.
+    - Glow rings now form 75% of the way down the tube.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.31
+Date: 2026-11-21
+  Changes:
+    - Interstice glow rings now form halfway down the tube (was the nearest 25%), so they're visible for longer before passing the camera.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.30
+Date: 2026-11-21
+  Changes:
+    - New cell state, revealed: when a Realm Anchor first powers up, every neighbouring cell gets its real ground laid and charted, instead of staying void. Revealed cells can be walked on and scouted but not built on until they have their own anchor. Their outline in the cell planner is pale lilac.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.29
+Date: 2026-11-21
+  Changes:
+    - The shadow realm no longer spawns the surface's ores, rocks, trees, fish or decoratives at all (only its terrain lines up with the surface). Existing shadow realms are scrubbed of surface ores, a few chunks per tick after loading. The shadow realm's own resources come next.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.28
+Date: 2026-11-21
+  Changes:
+    - Distance is now counted in cells from the nearest rift cell (any rift, not just the starting one). Realm Anchor power scales with the cell's size and, steeply, with that cell count; it updates when a new rift turns up nearby.
+    - The cell planner labels each cell with its size, cells from a rift and anchor power draw (rift cells say so).
+    - Tunnel glow bands only appear in the nearest quarter of the tube, where it runs straight, so they no longer show around the bends.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.27
+Date: 2026-11-21
+  Changes:
+    - Tunnel glow bands move 2 to 3 times faster than the rainbow (varied per band), vary in brightness, and are masked by noise around the ring: bright arcs and dim gaps that slowly drift round.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.26
+Date: 2026-11-21
+  Features:
+    - Realm Anchor (prototype; recipe available from the start for testing): built in the normal realm, it holds open the shadow cell beneath it. Its only upkeep is power: from about 5 MW for a small cell near the start up to 500 MW far out. When it first powers up it lays the cell's ground, charts it, and charts every neighbouring cell.
+    - Bracing: a second Realm Anchor at the same spot in the shadow realm cuts the pair's cost to 60% and takes 30% of that from the shadow side.
+    - Brownout: after 5 seconds without enough power, the cell stops accepting construction, its buildings shut down and slowly take damage until power returns. Removing the anchor closes the cell again (its ground stays).
+    - The anchor shows its status and power draw when you hover it.
+  Changes:
+    - Ores stay on closed cells' void, so neighbouring cells can be scouted on the map. Chunks that lost their ores in 0.1.23 to 0.1.25 get them back when they're charted.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.25
+Date: 2026-11-21
+  Bugfixes:
+    - Loading a save could stall at "Checking consistency": the one-time conversion of existing shadow ground ran all at once with slow cell lookups. It now runs once, a few chunks per tick, and cell lookups are much faster.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.24
+Date: 2026-11-21
+  Features:
+    - Glow bands in the interstice tunnel: soft glowing rings travel down the tube at the rainbow's speed and follow its bends and turns, using shape data exported from Blender. One every couple of seconds when calm; a phase-tear impact sends a burst of pink ones.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.23
+Date: 2026-11-21
+  Features:
+    - Closed cells in the shadow realm are now void (a new Shadow void tile). Opening a cell lays its ground, converted from the realm above, with its ores, and charts it. Open cells are floating landmasses with cliff edges; neighbouring open cells join seamlessly.
+    - Rift cells are charted the first time their rift shows up on the map above (a one-time snapshot, not live coverage).
+    - Cell planner: a new top-left button (Alt + C) opens the map with every cell outlined and labelled with its size and distance from the starting rift. Close the map to finish. The normal map no longer shows any overlay.
+  Changes:
+    - Existing saves: shadow ground in closed cells turns to void, except in chunks with buildings or characters.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.22
+Date: 2026-11-20
+  Features:
+    - Shadow realm cells: the shadow realm is divided into Voronoi cells of mixed sizes, generated from the map seed (same seed, same cells). The starting rift sits in a large cell.
+    - Closed cells can't be built in (items go back to you or your robots). Cells holding a natural rift are open.
+    - Map view shows cells: shaded on the shadow map (dark = closed, teal = open), outlined on the normal map for planning.
+    - Test commands until Realm Anchors exist: /realms-cell, /realms-open-cell, /realms-close-cell, /realms-cells-redraw.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.21
+Date: 2026-11-20
+  Bugfixes:
+    - 0.1.20 shipped with an empty control.lua, so none of the mod's scripts ran (buttons did nothing, no rifts, no crossings). Restored.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.20
+Date: 2026-11-20
+  Changes:
+    - Faster, smoother tunnel from WePlayRealmsGraphics1 0.4.0 (now required): 1.5-second clips at 30 fps. Straights and held turns last about as long as before.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.19
+Date: 2026-11-20
+  Changes:
+    - The tunnel now drifts slowly and takes turns: a few seconds straight, then it eases into a left or right turn (random), holds it, and straightens out again. Built from seven seamless clips in WePlayRealmsGraphics1 0.3.0 (now required).
+---------------------------------------------------------------------------------------------------
+Version: 0.1.18
+Date: 2026-11-20
+  Changes:
+    - Uses the 16:9 tunnel backdrop from WePlayRealmsGraphics1 0.2.0 (now required): the whole render fits the screen, so far more of the tunnel is visible. Half the crossings show it flipped.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.17
+Date: 2026-11-20
+  Changes:
+    - The tunnel backdrop is now a fixed background plate: it follows you and keeps the same size on screen whatever the zoom.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.16
+Date: 2026-11-20
+  Features:
+    - The interstice tunnel is now a looping animation rendered in Blender: a corkscrewing, shaded rainbow tube. It lives in the new WePlayRealmsGraphics1 mod, which is now required.
+  Changes:
+    - The procedural rainbow bands and mist are retired; the crisp streaks, rings and bow shock are still drawn live on top of the backdrop.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.15
+Date: 2026-11-19
+  Features:
+    - Hover highlight: with the realm inset open, the building under your mouse is marked at the same spot in the inset, and anything standing there in the other realm lights up in both views.
+    - Placement flash: a newly placed building pulses in both views. Green: it matches a building's footprint on the other side exactly. Orange: it partly overlaps one. White: the other side is empty.
+  Changes:
+    - Alignment outlines now only show crafting buildings (assemblers, chemical plants, refineries, furnaces, silos), beacons, warpgates, stabilizers and rifts.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.14
+Date: 2026-11-19
+  Bugfixes:
+    - Opening the realm inset no longer resets your zoom. The zoom keys are now tracked all the time, so the inset opens at the zoom you're using.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.13
+Date: 2026-11-19
+  Changes:
+    - Split view is now a realm inset: a window in the top left showing the paired realm centred on your position at the same zoom, with a marker where you stand. The main view stays centred on the engineer and works as normal. (Mods can't move the main view off the character, so a centred split screen isn't possible.)
+---------------------------------------------------------------------------------------------------
+Version: 0.1.12
+Date: 2026-11-19
+  Features:
+    - Alignment overlay: with split view on and a building in hand, buildings from the other realm are outlined in this one (gold for the normal realm, violet for shadow), and your own are outlined in the split view.
+  Changes:
+    - The split view now fills the full height of the screen.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.11
+Date: 2026-11-19
+  Features:
+    - Split view: a button in the top left (or Alt + S) splits the screen. The left half is the realm you're in; the right half shows the paired realm at the same coordinates, lined up seamlessly across the divider.
+    - While split view is on, zooming applies to both halves.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.10
+Date: 2026-11-19
+  Changes:
+    - Turned off cloud shadows in the interstice (they drifted sideways across the tunnel).
+    - Added tunnel mist: soft light and dark patches of radial noise that stream outward with the rainbow bands.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.9
+Date: 2026-11-19
+  Changes:
+    - The interstice tunnel is now made of sprites (ragged rainbow bands, white rings and speed streaks). Script-drawn arcs, lines and circles ignore render layers and drew over the island; sprites sort properly, so the tunnel runs underneath it.
+    - Bands slowly twist as they grow.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.8
+Date: 2026-11-19
+  Bugfixes:
+    - The island sprites were drawn under the tunnel. They now sit on the lower object layers, above the tunnel and below characters.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.7
+Date: 2026-11-19
+  Features:
+    - Interstice islands are redrawn as sprites: dirt squares from the dirt texture plus procedural dual-grid edge pieces with a ragged lip and a floating-rock cliff hanging underneath.
+  Changes:
+    - The rainbow tunnel, streaks and rings now run underneath the island instead of being clipped around it, so there's no gap at the edge.
+    - Bow-shock streamers start hidden under the island and slide out along each edge's own normal.
+    - Meteor warnings draw above the island.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.6
+Date: 2026-11-19
+  Features:
+    - Preset interstice islands: round, crescent, shard, twin and crown. Each rift always leads through the same island, randomly rotated and mirrored per crossing.
+    - The tunnel now starts right at the island's edge in every direction, instead of a circle around it. Biters climb aboard over the real edge; meteors and miasma target the island's actual tiles.
+    - New damage type, Phase: meteors and miasma deal phase damage, which ordinary armor doesn't resist. Base damage raised.
+  Changes:
+    - Removed the temporary damage diagnostic.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.5
+Date: 2026-11-19
+  Changes:
+    - The rainbow tube is now drawn around the platform rather than under it (rendering can't go beneath tiles), on a ground layer below characters, biters, aurora and streamers.
+    - Pastel rainbow with thinner bands, and rippling colour boundaries instead of perfect circles.
+    - The interstice void shows a soft pastel texture again in the gaps along the platform's edge.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.4
+Date: 2026-11-19
+  Debug:
+    - Temporary diagnostic: meteor and miasma hits on a player show the damage actually dealt as floating text and write a line to the log.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.3
+Date: 2026-11-19
+  Changes:
+    - The interstice is now a rainbow tube: rainbow bands flow outward from the centre beneath the platform, with white streaks and rings racing past.
+    - The platform's dark dirt has eroded cliff edges against the interstice, so it reads as a chunk of earth hurtling through the tube.
+    - Tunnel effects are drawn beneath the tiles; the interstice void is transparent so they show around the platform.
+    - Aurora curtains now stand on some of the platform's rim tiles and cycle through the rainbow.
+    - Bow shock: rainbow plasma streamers stream outward over the platform's edge, like reentry glow.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.2
+Date: 2026-11-19
+  Changes:
+    - The interstice is now a bright, near-white void lit at noon, instead of black.
+    - Aurora curtains rise and flicker around the rim of the platform during a crossing.
+    - Tunnel colours are deeper (violet, magenta, teal) so they read against the white.
+  Bugfixes:
+    - Fixed a crash when animating the aurora (render objects use "color", not "tint").
+---------------------------------------------------------------------------------------------------
+Version: 0.1.1
+Date: 2026-11-19
+  Changes:
+    - The interstice now looks like falling down a tunnel: streaks race outward from the centre, rings expand and fade, and colours drift between violet, magenta and cyan.
+  Bugfixes:
+    - Meteors and miasma now actually damage the player.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.0
+Date: 2026-11-19
+  Major Features:
+    - Natural rifts: glowing tears between the realms. One appears near spawn; more appear rarely, far apart, as the map is explored, and are marked on the map once charted. Walk up to a rift to cross on foot with whatever you carry.
+    - The interstice: crossing a rift takes 30 to 60 seconds (fixed per rift) on a small raft drifting through the void. Shadow biters climb aboard, meteors strike after a warning circle and violet miasma drifts across the raft. Danger scales with enemy evolution of the world you left.
+    - Dying in the interstice leaves your body at the rift you entered.
+  Changes:
+    - Warpgates must be built at a rift, and crossing from a warpgate now goes through the interstice too.
+    - Control script split into modules (realms, rifts, transit, gates) with a small event dispatcher.
+---------------------------------------------------------------------------------------------------
+Version: 0.0.13
+Date: 2026-11-19
+  Bugfixes:
+    - Rebuilt shoreline junction pieces with the same bank generator as the main shoreline, driven by the junction masks. Caps now start where the land ends at the tile border (no gap) and fade out toward the soft shore (no dark patch below).
+---------------------------------------------------------------------------------------------------
+Version: 0.0.12
+Date: 2026-11-19
+  Bugfixes:
+    - Fixed bank pixels hanging down below shoreline junction caps.
+    - Ichor bubbles no longer appear on or near shorelines: every tile within 2 tiles of a bubble must be ichor.
+---------------------------------------------------------------------------------------------------
+Version: 0.0.11
+Date: 2026-11-19
+  Bugfixes:
+    - Fixed a thin gap between shoreline junction caps and the neighbouring bank. Caps now reach the tile border and match the bank's cliff height there.
+---------------------------------------------------------------------------------------------------
+Version: 0.0.10
+Date: 2026-11-19
+  Bugfixes:
+    - Fixed thin lines being drawn straight down onto the ichor below some shoreline pieces.
+    - Fixed small gaps and steps in shadow dirt banks at tile borders: the cliff face now has the same height where neighbouring pieces meet.
+---------------------------------------------------------------------------------------------------
+Version: 0.0.9
+Date: 2026-11-19
+  Bugfixes:
+    - Bank fragments at shoreline junctions are slimmer, match the main banks' cliff height and use a dimmer lip, so they no longer bulge out or read as pale dirt bleeding onto the cliff.
+---------------------------------------------------------------------------------------------------
+Version: 0.0.8
+Date: 2026-11-19
+  Bugfixes:
+    - Fixed hard, square steps where shadow dirt banks meet a pale shadow dirt shoreline. Three-way junctions now taper the cliff off with small bank fragments (procedurally generated for this mod).
+---------------------------------------------------------------------------------------------------
+Version: 0.0.7
+Date: 2026-11-19
+  Features:
+    - Shadow dirt meets umbral ichor with eroded banks: a dark cliff face on south-facing shores, a crumbly lit lip elsewhere and a soft shadow on the ichor. The bank art is procedurally generated for this mod; edge shapes follow the base game's dirt shoreline masks.
+  Changes:
+    - New pale shadow dirt texture with a narrower brightness range.
+    - Umbral ichor is drawn as water again, so shorelines use proper water transitions. Pale shadow dirt keeps a soft shoreline.
+---------------------------------------------------------------------------------------------------
+Version: 0.0.6
+Date: 2026-11-19
+  Changes:
+    - Swapped edge masks: shadow dirt now has the crisp, scalloped edge and pale shadow dirt the soft, cloudy one.
+---------------------------------------------------------------------------------------------------
+Version: 0.0.5
+Date: 2026-11-19
+  Changes:
+    - Umbral ichor is drawn as ground instead of water, so shadow dirt cuts its shoreline with its own edge mask (crisp for dark dirt, soft for pale). Ichor still blocks walking and building like water.
+---------------------------------------------------------------------------------------------------
+Version: 0.0.4
+Date: 2026-11-19
+  Features:
+    - Pale shadow dirt returns with a new texture. It has soft, feathered edges like vanilla sand and appears where sand, desert and dry dirt are in the realm above.
+    - Shadow dirt now has crisp, eroded edges like vanilla dirt and draws over pale dirt where they meet.
+  Changes:
+    - Existing shadow realms get their pale dirt back, based on the terrain at the same spot in the realm above.
+---------------------------------------------------------------------------------------------------
+Version: 0.0.3
+Date: 2026-11-18
+  Features:
+    - Realms crafting tab with rows for crossings, structures, intermediates, modules and terrain. The warpgate now lives under Crossings.
+    - Shadow dirt now blends softly into neighbouring tiles, including umbral ichor shorelines, using the base game's masked transitions.
+  Changes:
+    - Removed the light shadow dirt (visible banding). All solid ground in the shadow realm is now shadow dirt; existing light tiles are migrated.
+---------------------------------------------------------------------------------------------------
+Version: 0.0.2
+Date: 2026-11-18
+  Features:
+    - Shadow realm terrain: shadow dirt (light and dark) and umbral ichor replace vanilla tiles as shadow chunks generate. Lakes and coastlines still line up with the surface above.
+    - Trees, rocks, fish and decoratives no longer appear in the shadow realm. Ores and cliffs remain for now.
+    - Animated bubbles rise and pop on umbral ichor near players in the shadow realm.
+  Changes:
+    - Shadow surfaces created by 0.0.1 are converted to the new terrain on load.
+  Known issues:
+    - Tile transitions are not set up yet, so edges between shadow tiles are hard and square.
+---------------------------------------------------------------------------------------------------
+Version: 0.0.1
+Date: 2026-11-18
+  Features:
+    - Shadow realm surface, created the first time a warpgate is built on a surface. Permanent night, no enemies, same terrain as the surface above.
+    - Warpgate: a 1x1 building placed in both realms at once, at the same position.
+    - Belts facing into a warpgate send items to its partner; belts facing away receive them. Works on all four sides, in both directions at once.
+    - Open a warpgate and click the button to travel to the other realm.

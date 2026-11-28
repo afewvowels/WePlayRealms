@@ -1,0 +1,14 @@
+{
+  "name": "WePlayRealms",
+  "version": "0.4.87",
+  "title": "WePlay: Realms",
+  "author": "WePlay",
+  "factorio_version": "2.1",
+  "description": "Early prototype. Shadow realms beneath each world, natural rifts you can cross on foot through the dangerous interstice, and warpgates built at rifts that carry belts of items between realms.",
+  "dependencies": [
+    "base >= 2.1.0",
+    "WePlayRealmsGraphics1 >= 0.7.19",
+    "? Krastorio2",
+    "? Krastorio2-spaced-out"
+  ]
+}
